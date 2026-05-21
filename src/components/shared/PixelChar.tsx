@@ -123,13 +123,14 @@ export function SpeechBubble({ text, color }: BubbleProps) {
         bottom: '100%',
         left: '50%',
         transform: 'translateX(-50%)',
-        marginBottom: 5,
+        marginBottom: 8,
         background: '#0d0d1e',
-        border: `1px solid ${color}`,
-        boxShadow: `0 0 10px ${color}55`,
+        border: `2px solid ${color}`,
+        boxShadow: `0 0 15px ${color}66`,
         color: '#e2e8f0',
-        padding: '4px 10px',
-        whiteSpace: 'nowrap',   // ← always horizontal
+        padding: '6px 14px',
+        borderRadius: 8,
+        whiteSpace: 'nowrap',
         zIndex: 200,
         pointerEvents: 'none',
       }}
@@ -137,8 +138,8 @@ export function SpeechBubble({ text, color }: BubbleProps) {
       <span
         style={{
           fontFamily: '"VT323", monospace',
-          fontSize: 15,
-          lineHeight: 1.1,
+          fontSize: 26,
+          lineHeight: 1.2,
           display: 'block',
           whiteSpace: 'nowrap',
         }}
@@ -207,7 +208,7 @@ export function CharSprite({ char, isPlayer }: SpriteProps) {
               bottom: '100%',
               left: '50%',
               transform: 'translateX(-50%)',
-              fontSize: 10,
+              fontSize: 18,
               zIndex: 300,
               marginBottom: char.speechBubble ? 32 : 0,
             }}
@@ -217,7 +218,7 @@ export function CharSprite({ char, isPlayer }: SpriteProps) {
         )}
 
         <div style={{ transform: char.facing === 'left' ? 'scaleX(-1)' : undefined, filter: `drop-shadow(0 2px 5px ${char.primaryColor}66)` }}>
-          <PixelChar char={char} />
+          <PixelChar char={char} scale={1.6} />
         </div>
       </div>
 
@@ -226,7 +227,7 @@ export function CharSprite({ char, isPlayer }: SpriteProps) {
         style={{
           textAlign: 'center',
           marginTop: 1,
-          fontSize: isPlayer ? 6 : 5,
+          fontSize: isPlayer ? 12 : 11,
           color: isPlayer ? '#fbbf24' : char.primaryColor,
           textShadow: `0 0 6px ${isPlayer ? '#fbbf24' : char.primaryColor}`,
           fontFamily: '"Press Start 2P", monospace',
@@ -234,7 +235,7 @@ export function CharSprite({ char, isPlayer }: SpriteProps) {
         }}
       >
         {char.name}
-        {isPlayer && <span style={{ fontSize: 4 }}> ★</span>}
+        {isPlayer && <span style={{ fontSize: 8 }}> ★</span>}
       </div>
     </div>
   );

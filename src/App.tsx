@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { CharacterSelect } from './components/CharacterSelect';
-import { ChatBox } from './components/ChatBox';
-import { TopBar } from './components/TopBar';
+import { TopBar } from './components/layout/TopBar';
 import { LeftRooms } from './components/layout/LeftRooms';
 import { CenterArea } from './components/layout/CenterArea';
 import { RightPanel } from './components/layout/RightPanel';
+import { ChatBox } from './components/layout/ChatBox';
 import { motion, AnimatePresence } from 'motion/react';
 
 export type CharacterState = 'walking' | 'sitting' | 'lying' | 'idle';
@@ -338,37 +338,68 @@ export default function App() {
       .forEach(([id, text], i) => setTimeout(() => addMessage(id, text), i * 700));
   }, [addMessage]);
 
-  if (gamePhase === 'select') return <CharacterSelect chars={INITIAL_CHARS} onSelect={enterGame} />;
+  if (gamePhase === 'select') {
+  return <CharacterSelect chars={INITIAL_CHARS} onSelect={enterGame} />;
+}
 
-  return (
-    <div className="size-full flex flex-col overflow-hidden" style={{ background: '#04040a', fontFamily: '"Press Start 2P", monospace' }}>
-      <TopBar chars={chars} displayTime={displayTime} />
+return (
+  <div
+    className="w-screen h-screen overflow-hidden flex flex-col"
+    style={{
+      background: '#04040a',
+      fontFamily: "'MaruMinya', monospace",
+    }}
+  >
+    <TopBar chars={chars} displayTime={displayTime} />
 
-      <AnimatePresence>
-        {notification && (
-          <motion.div
-            initial={{ y: -40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -40, opacity: 0 }}
-            style={{ background: 'linear-gradient(90deg,#7c3aed,#2563eb)', color:'#fff', textAlign:'center', padding:'5px 12px', fontSize:8, letterSpacing:2, boxShadow:'0 4px 20px rgba(124,58,237,0.6)', zIndex:100, flexShrink:0 }}
-          >
-            {notification}
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <AnimatePresence>
+      {notification && (
+        <motion.div
+          initial={{ y: -40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -40, opacity: 0 }}
+          style={{
+            background: 'linear-gradient(90deg,#7c3aed,#2563eb)',
+            color: '#fff',
+            textAlign: 'center',
+            padding: '8px 16px',
+            fontSize: 14,
+            letterSpacing: 1,
+            boxShadow: '0 4px 20px rgba(124,58,237,0.6)',
+            zIndex: 100,
+            flexShrink: 0,
+            fontFamily: "'MaruMinya', monospace",
+          }}
+        >
+          {notification}
+        </motion.div>
+      )}
+    </AnimatePresence>
 
-      <div className="flex-1 flex overflow-hidden min-h-0">
-        <LeftRooms
-          selectedPanel={selectedPanel}
-          onSelectPanel={setSelectedPanel}
-          gameType={gameType}
-          gameTriggered={gameTriggered}
-          enggdengiAtKamong={enggdengiAtKamong}
-        />
-        <CenterArea chars={chars} playerCharId={playerCharId} />
-        <RightPanel selectedPanel={selectedPanel} gameType={gameType} gameTriggered={gameTriggered} />
-        <ChatBox messages={messages} chars={chars} playerCharId={playerCharId} onSendMessage={sendPlayerMessage} />
-      </div>
+    <div className="flex w-full flex-1 min-h-0 overflow-hidden">
+      <LeftRooms
+        selectedPanel={selectedPanel}
+        onSelectPanel={setSelectedPanel}
+        gameType={gameType}
+        gameTriggered={gameTriggered}
+        enggdengiAtKamong={enggdengiAtKamong}
+      />
+
+      <CenterArea chars={chars} playerCharId={playerCharId} />
+
+      <RightPanel
+        selectedPanel={selectedPanel}
+        gameType={gameType}
+        gameTriggered={gameTriggered}
+      />
+
+      <ChatBox
+        messages={messages}
+        chars={chars}
+        playerCharId={playerCharId}
+        onSendMessage={sendPlayerMessage}
+      />
     </div>
-  );
+  </div>
+);
 }

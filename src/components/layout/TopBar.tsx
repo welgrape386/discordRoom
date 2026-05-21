@@ -1,4 +1,4 @@
-import { Character } from '../App';
+import type { Character } from '../../App';
 
 interface Props {
   chars: Character[];
@@ -6,7 +6,10 @@ interface Props {
 }
 
 const STATE_ICONS: Record<string, string> = {
-  sitting: '💻', lying: '😴', walking: '🚶', idle: '💬',
+  sitting: '💻',
+  lying: '😴',
+  walking: '🚶',
+  idle: '💬',
 };
 
 export function TopBar({ chars, displayTime }: Props) {
@@ -17,51 +20,91 @@ export function TopBar({ chars, displayTime }: Props) {
   const h12 = h % 12 === 0 ? 12 : h % 12;
 
   return (
-    <div className="flex items-center gap-4 px-4 shrink-0" style={{ height: 42, background: '#060610', borderBottom: '1px solid #14143a' }}>
-      {/* Logo */}
-      <div className="flex items-center gap-2 shrink-0">
-        <div className="w-2 h-2 rounded-full" style={{ background: '#7c3aed', boxShadow: '0 0 8px #7c3aed, 0 0 16px #7c3aed44' }} />
-        <span style={{ fontSize: 6, color: '#6d28d9', letterSpacing: 3 }}>DISCORD ROOM</span>
-      </div>
-
-      <div className="w-px h-4 shrink-0" style={{ background: '#1e1e3a' }} />
-
-      {/* Clock */}
-      <div className="flex items-center gap-1.5 shrink-0">
-        <span style={{ color: '#38bdf8', letterSpacing: 1, textShadow: '0 0 8px #38bdf880', fontFamily: '"VT323", monospace', fontSize: 18 }}>
-          {h12.toString().padStart(2,'0')}:{m}:{s} {ampm}
+    <div
+      className="flex items-center px-6 shrink-0"
+      style={{
+        width: '100%',
+        height: 56,
+        background: 'linear-gradient(180deg, #090914 0%, #05050c 100%)',
+        borderBottom: '2px solid #1e1b4b',
+        boxShadow: '0 0 24px rgba(124,58,237,0.18)',
+        fontFamily: "'MaruMinya', monospace",
+        boxSizing: 'border-box',
+      }}
+    >
+      <div className="flex items-center gap-3 shrink-0">
+        <div
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: 2,
+            background: '#7c3aed',
+            boxShadow: '0 0 10px #7c3aed, 0 0 22px #7c3aed66',
+          }}
+        />
+        <span style={{ fontSize: 15, color: '#a78bfa', letterSpacing: 2 }}>
+          DISCORD ROOM
         </span>
       </div>
 
-      {/* Voice status */}
-      <div className="flex items-center gap-1.5 shrink-0 px-2 py-0.5 rounded" style={{ background: '#0a1a0f', border: '1px solid #14401f' }}>
-        <div className="w-1.5 h-1.5 rounded-full" style={{ background: '#22c55e', boxShadow: '0 0 5px #22c55e' }} />
-        <span style={{ fontSize: 6, color: '#22c55e' }}>🎙️ 통화 중</span>
+      <div className="mx-5 shrink-0" style={{ width: 1, height: 24, background: '#272755' }} />
+
+      <span style={{ color: '#38bdf8', fontSize: 20, letterSpacing: 1 }}>
+        {h12.toString().padStart(2, '0')}:{m}:{s} {ampm}
+      </span>
+
+      <div
+        className="ml-5 flex items-center gap-2 shrink-0 rounded-md"
+        style={{
+          background: '#071b10',
+          border: '1px solid #166534',
+          padding: '5px 10px',
+        }}
+      >
+        <div
+          style={{
+            width: 8,
+            height: 8,
+            borderRadius: '50%',
+            background: '#22c55e',
+            boxShadow: '0 0 8px #22c55e',
+          }}
+        />
+        <span style={{ fontSize: 13, color: '#22c55e' }}>🎙️ 통화 중</span>
       </div>
 
-      {/* Rain / weather */}
-      <div className="flex items-center gap-1 shrink-0">
-        <span style={{ fontSize: 10 }}>🌧️</span>
-        <span style={{ fontSize: 5, color: '#334155' }}>자정 빗소리</span>
+      <div className="ml-5 flex items-center gap-2 shrink-0">
+        <span style={{ fontSize: 17 }}>🌧️</span>
+        <span style={{ fontSize: 12, color: '#64748b' }}>자정 빗소리</span>
       </div>
 
-      <div className="w-px h-4 shrink-0" style={{ background: '#1e1e3a' }} />
+      <div className="mx-5 shrink-0" style={{ width: 1, height: 24, background: '#272755' }} />
 
-      {/* Characters */}
-      <div className="flex items-center gap-3 overflow-hidden flex-1">
+      <div className="flex items-center gap-4 overflow-hidden flex-1">
         {chars.map(char => (
-          <div key={char.id} className="flex items-center gap-1 shrink-0">
-            <div className="w-1.5 h-1.5 rounded-sm" style={{ background: char.primaryColor, boxShadow: `0 0 4px ${char.primaryColor}` }} />
-            <span style={{ fontSize: 5, color: char.primaryColor }}>{char.name}</span>
-            <span style={{ fontSize: 7 }}>{STATE_ICONS[char.state] ?? '💬'}</span>
+          <div key={char.id} className="flex items-center gap-2 shrink-0">
+            <div
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 2,
+                background: char.primaryColor,
+                boxShadow: `0 0 8px ${char.primaryColor}`,
+              }}
+            />
+            <span style={{ fontSize: 13, color: char.primaryColor, whiteSpace: 'nowrap' }}>
+              {char.name}
+            </span>
+            <span style={{ fontSize: 14 }}>{STATE_ICONS[char.state] ?? '💬'}</span>
           </div>
         ))}
       </div>
 
-      {/* Mood */}
-      <div className="shrink-0 flex items-center gap-0.5">
-        {['🟣','🔵','🟢','🟡','🟠'].map((d, i) => (
-          <span key={i} style={{ fontSize: 7, opacity: 0.6 + i * 0.08 }}>{d}</span>
+      <div className="shrink-0 flex items-center gap-1">
+        {['🟣', '🔵', '🟢', '🟡', '🟠'].map((d, i) => (
+          <span key={i} style={{ fontSize: 12, opacity: 0.6 + i * 0.08 }}>
+            {d}
+          </span>
         ))}
       </div>
     </div>

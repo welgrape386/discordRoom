@@ -1,6 +1,6 @@
 import { Monitor, Gamepad2, Home } from 'lucide-react';
-import { DevTerminal } from '../screens/DevTerminal';
-import { GameScreen } from '../screens/GameScreen';
+import { DevTerminal } from '../../screens/DevTerminal';
+import { GameScreen } from '../../screens/GameScreen';
 import type { PanelId, GameType } from '../../App';
 
 interface RightPanelProps {
@@ -10,42 +10,90 @@ interface RightPanelProps {
 }
 
 export function RightPanel({ selectedPanel, gameType, gameTriggered }: RightPanelProps) {
-  const getIcon = () => {
-    if (selectedPanel === 'dev') return <Monitor size={14} />;
-    if (selectedPanel === 'game') return <Gamepad2 size={14} />;
-    return <Home size={14} />;
-  };
+  const color =
+    selectedPanel === 'dev' ? '#a855f7' :
+    selectedPanel === 'game' ? '#38bdf8' :
+    '#94a3b8';
 
-  const getTitle = () => {
-    if (selectedPanel === 'dev') return '민선 개발방';
-    if (selectedPanel === 'game') return gameType === 'pubg' ? 'PUBG' : gameType === 'valorant' ? 'VALORANT' : '게임룸';
-    return '카몽집';
-  };
+  const title =
+    selectedPanel === 'dev' ? '민선 개발방' :
+    selectedPanel === 'game'
+      ? gameType === 'pubg'
+        ? 'PUBG'
+        : gameType === 'valorant'
+        ? 'VALORANT'
+        : '게임룸'
+      : '카몽집';
 
-  const getColor = () => {
-    if (selectedPanel === 'dev') return '#a855f7';
-    if (selectedPanel === 'game') return '#38bdf8';
-    return '#94a3b8';
-  };
+  const icon =
+    selectedPanel === 'dev' ? <Monitor size={22} /> :
+    selectedPanel === 'game' ? <Gamepad2 size={22} /> :
+    <Home size={22} />;
 
   return (
-    <div className="flex flex-col" style={{ width: 380, background: '#0a0a14', borderLeft: '1px solid #1e1e2e' }}>
-      {/* Header */}
-      <div className="flex items-center gap-2 px-3 py-2" style={{ background: '#14141f', borderBottom: '1px solid #1e1e2e' }}>
-        <div style={{ color: getColor() }}>{getIcon()}</div>
-        <div className="text-[10px] font-bold flex-1" style={{ color: getColor() }}>{getTitle()}</div>
-        <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: getColor() }} />
+    <div
+      className="flex flex-col shrink-0"
+      style={{
+        width: 400,
+        height: '100%',
+        background: '#070711',
+        borderLeft: '2px solid #1e1b4b',
+        fontFamily: "'MaruMinya', monospace",
+      }}
+    >
+      <div
+        className="flex items-center gap-3 shrink-0"
+        style={{
+          height: 54,
+          padding: '0 16px',
+          background: '#11111f',
+          borderBottom: `2px solid ${color}55`,
+          boxSizing: 'border-box',
+        }}
+      >
+        <div style={{ color, display: 'flex', alignItems: 'center' }}>{icon}</div>
+
+        <div
+          style={{
+            flex: 1,
+            color,
+            fontSize: 18,
+            letterSpacing: 1,
+            textShadow: `0 0 10px ${color}66`,
+          }}
+        >
+          {title}
+        </div>
+
+        <div
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: '50%',
+            background: color,
+            boxShadow: `0 0 10px ${color}`,
+          }}
+        />
       </div>
 
-      {/* Content */}
-      <div className="flex-1 relative overflow-hidden">
+      <div className="flex-1 relative overflow-hidden min-h-0">
         {selectedPanel === 'dev' && <DevTerminal />}
-        {selectedPanel === 'game' && <GameScreen gameType={gameType} gameTriggered={gameTriggered} />}
+        {selectedPanel === 'game' && (
+          <GameScreen gameType={gameType} gameTriggered={gameTriggered} />
+        )}
         {selectedPanel === 'kamong' && (
-          <div className="size-full flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #1a1a22 0%, #0d0d12 100%)' }}>
-            <div className="text-center">
-              <div className="text-4xl mb-3">🏠</div>
-              <div className="text-[9px] opacity-60" style={{ color: '#94a3b8' }}>카몽의 아지트</div>
+          <div
+            className="size-full flex items-center justify-center"
+            style={{
+              background: 'linear-gradient(135deg, #1a1a22 0%, #0d0d12 100%)',
+            }}
+          >
+            <div style={{ textAlign: 'center' }}>
+              <div style={{ fontSize: 56, marginBottom: 18 }}>🏠</div>
+              <div style={{ fontSize: 20, color: '#94a3b8' }}>카몽의 아지트</div>
+              <div style={{ fontSize: 14, color: '#64748b', marginTop: 10 }}>
+                집이 최고야...
+              </div>
             </div>
           </div>
         )}

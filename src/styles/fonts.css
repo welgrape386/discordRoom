@@ -1,1 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
+
+@font-face {
+  font-family: 'MaruMinya';
+  src: url('../assets/fonts/x12y12pxMaruMinyaHangul.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

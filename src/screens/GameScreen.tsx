@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Crosshair, Activity, Users, Trophy } from 'lucide-react';
-import type { GameType } from '../../App';
+import type { GameType } from '../App';
 
 interface GameScreenProps {
   gameType: GameType;
@@ -44,7 +44,9 @@ export function GameScreen({ gameType, gameTriggered }: GameScreenProps) {
       <div className="size-full flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #0a1628 0%, #050a14 100%)' }}>
         <div className="text-center">
           <Gamepad2Icon />
-          <div className="text-[9px] opacity-60 mt-3" style={{ color: '#38bdf8' }}>게임 대기 중...</div>
+          <div style={{ fontSize: 16, color: '#38bdf8', opacity: 0.75, marginTop: 12 }}>
+  게임 대기 중...
+</div>
         </div>
       </div>
     );
@@ -62,7 +64,9 @@ export function GameScreen({ gameType, gameTriggered }: GameScreenProps) {
     <div className="size-full flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #0a1628 0%, #050a14 100%)' }}>
       <div className="text-center">
         <Gamepad2Icon />
-        <div className="text-[9px] opacity-60 mt-3" style={{ color: '#38bdf8' }}>게임 진행 중...</div>
+        <div style={{ fontSize: 16, color: '#38bdf8', opacity: 0.75, marginTop: 12 }}>
+  게임 진행 중...
+</div>
       </div>
     </div>
   );
@@ -210,7 +214,7 @@ function ValorantScreen({ kills, health, ammo }: { kills: number; health: number
               <div className="text-[14px] opacity-70" style={{ color: '#fff', fontFamily: 'monospace' }}>/90</div>
             </div>
             <div className="flex gap-0.5">
-              {Array.from({ length: 25 }).map((_, i) => (
+              {Array.from({ length: 30 }).map((_, i) => (
                 <div key={i} className="w-1 h-4 rounded-sm" style={{ background: i < ammo ? '#ff4655' : '#1a1625' }} />
               ))}
             </div>
